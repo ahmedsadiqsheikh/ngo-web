@@ -1,0 +1,1497 @@
+
+/* Give-AID Hero Section */
+.ga-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #FAF9F2;
+    color: #202D29;
+    padding: 48px 0 38px;
+}
+
+    .ga-hero,
+    .ga-hero * {
+        box-sizing: border-box;
+    }
+
+.ga-hero__inner {
+    width: min(100% - 64px, 1530px);
+    margin-inline: auto;
+}
+
+.ga-hero__layout {
+    display: grid;
+    grid-template-columns: minmax(0, .93fr) minmax(0, 1.35fr);
+    align-items: center;
+    gap: clamp(24px, 3vw, 48px);
+}
+
+/* Left content */
+.ga-hero__content {
+    position: relative;
+    z-index: 2;
+    padding-top: 8px;
+}
+
+.ga-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 19px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: #E1EBDE;
+    color: #176B58;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+    .ga-hero__badge svg {
+        flex: none;
+        color: #7B9C38;
+    }
+
+.ga-hero__title {
+    margin: 0;
+    color: #202D29;
+    font-size: clamp(46px, 4.3vw, 74px);
+    font-weight: 780;
+    letter-spacing: -2.7px;
+    line-height: 1.1;
+}
+
+    .ga-hero__title > span {
+        color: #176F5D;
+        white-space: nowrap;
+    }
+
+    .ga-hero__title em {
+        font-weight: 800;
+    }
+
+.ga-hero__description {
+    max-width: 560px;
+    margin: 20px 0 0;
+    color: #63756D;
+    font-size: clamp(16px, 1.35vw, 21px);
+    line-height: 1.7;
+}
+
+/* Action buttons */
+.ga-hero__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 29px;
+}
+
+.ga-hero__button {
+    display: inline-flex;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: 0 24px;
+    border: 1.5px solid #1F6F5C;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+    .ga-hero__button:hover {
+        transform: translateY(-2px);
+    }
+
+.ga-hero__button--primary {
+    background: #16745F;
+    color: #FFFFFF;
+}
+
+    .ga-hero__button--primary:hover {
+        background: #104C3D;
+        border-color: #104C3D;
+        color: #FFFFFF;
+    }
+
+.ga-hero__button--secondary {
+    background: transparent;
+    color: #176F5D;
+}
+
+    .ga-hero__button--secondary:hover {
+        background: #E8F1E9;
+        color: #104C3D;
+    }
+
+.ga-hero__button-arrow {
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* Impact statistics */
+.ga-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 49px;
+}
+
+.ga-hero__stat {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 0 9px;
+    text-align: center;
+}
+
+    .ga-hero__stat + .ga-hero__stat {
+        border-left: 1px solid #D1DDD1;
+    }
+
+    .ga-hero__stat svg {
+        width: 32px;
+        height: 32px;
+        fill: none;
+        stroke: #17735E;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .ga-hero__stat strong {
+        color: #176F5D;
+        font-size: clamp(19px, 1.6vw, 25px);
+        font-weight: 750;
+        line-height: 1.2;
+    }
+
+    .ga-hero__stat span {
+        color: #63756D;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+/* Right-side artwork */
+.ga-hero__art {
+    position: relative;
+    min-width: 0;
+    min-height: 590px;
+}
+
+.ga-hero__paint {
+    position: absolute;
+    z-index: -1;
+    top: 4%;
+    left: 2%;
+    width: 76%;
+    height: 79%;
+    border-radius: 40% 60% 48% 52%;
+    background: #347E65;
+    opacity: .94;
+    transform: rotate(-13deg);
+    clip-path: polygon( 7% 18%, 18% 8%, 33% 12%, 45% 2%, 59% 12%, 73% 5%, 92% 17%, 84% 34%, 98% 47%, 84% 62%, 90% 81%, 70% 84%, 55% 98%, 38% 87%, 19% 93%, 14% 74%, 0 59%, 12% 42% );
+}
+
+.ga-hero__main-photo {
+    position: absolute;
+    top: 3%;
+    left: 8%;
+    width: 59%;
+    height: 94%;
+    overflow: hidden;
+    border-radius: 46% 48% 18px 18px;
+    background: #E5E9D8;
+}
+
+    .ga-hero__main-photo img,
+    .ga-hero__side-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .ga-hero__main-photo img {
+        object-position: center 25%;
+    }
+
+/* Three overlapping photo cards */
+.ga-hero__side-photos {
+    position: absolute;
+    z-index: 2;
+    top: 24%;
+    right: 0;
+    display: flex;
+    width: 39%;
+    flex-direction: column;
+    gap: 10px;
+    transform: rotate(-3deg);
+}
+
+.ga-hero__side-photo {
+    height: 145px;
+    overflow: hidden;
+    border: 5px solid #FFFFFF;
+    border-radius: 18px;
+    background: #E7ECE3;
+    box-shadow: 0 5px 16px rgba(28, 55, 41, .08);
+}
+
+.ga-hero__side-photo--two {
+    transform: translateX(-12px) rotate(1deg);
+}
+
+.ga-hero__side-photo--three {
+    transform: translateX(4px) rotate(1deg);
+}
+
+.ga-hero__image-placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #E3EEE5, #F4EBD9);
+}
+
+/* Decorative heart */
+.ga-hero__heart-doodle {
+    position: absolute;
+    z-index: 2;
+    top: 9%;
+    left: 6%;
+    width: 100px;
+    height: 100px;
+    fill: none;
+    stroke: #F0B51D;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: rotate(-10deg);
+}
+
+/* Handwritten message */
+.ga-hero__handwriting {
+    position: absolute;
+    z-index: 3;
+    top: -1%;
+    right: 1%;
+    margin: 0;
+    color: #176F5D;
+    font-family: "Segoe Print", "Comic Sans MS", cursive;
+    font-size: clamp(17px, 1.7vw, 26px);
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    transform: rotate(-8deg);
+}
+
+    .ga-hero__handwriting span {
+        display: block;
+        width: 78%;
+        height: 3px;
+        margin: 9px auto 0;
+        border-radius: 50%;
+        background: #F0B51D;
+        transform: rotate(-6deg);
+    }
+
+/* Decorative leaf */
+.ga-hero__leaf-doodle {
+    position: absolute;
+    z-index: 3;
+    right: 28%;
+    bottom: 5%;
+    width: 65px;
+    height: 105px;
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .ga-hero__inner {
+        width: min(100% - 40px, 900px);
+    }
+
+    .ga-hero__layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .ga-hero__title {
+        font-size: clamp(39px, 5vw, 56px);
+        letter-spacing: -1.8px;
+    }
+
+        .ga-hero__title > span {
+            white-space: normal;
+        }
+
+    .ga-hero__art {
+        min-height: 500px;
+    }
+
+    .ga-hero__side-photo {
+        height: 120px;
+    }
+
+    .ga-hero__stats {
+        margin-top: 36px;
+    }
+
+    .ga-hero__stat {
+        padding-inline: 5px;
+    }
+
+        .ga-hero__stat span {
+            font-size: 10px;
+        }
+
+    .ga-hero__handwriting {
+        right: 0;
+        font-size: 17px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .ga-hero {
+        padding: 28px 0 32px;
+    }
+
+    .ga-hero__inner {
+        width: calc(100% - 32px);
+    }
+
+    .ga-hero__layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .ga-hero__badge {
+        margin-bottom: 16px;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .ga-hero__title {
+        font-size: clamp(40px, 10vw, 58px);
+        letter-spacing: -1.8px;
+        line-height: 1.08;
+    }
+
+    .ga-hero__description {
+        margin-top: 17px;
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .ga-hero__actions {
+        gap: 10px;
+        margin-top: 22px;
+    }
+
+    .ga-hero__button {
+        min-height: 47px;
+        gap: 8px;
+        padding-inline: 15px;
+        font-size: 13px;
+    }
+
+    .ga-hero__stats {
+        margin-top: 32px;
+    }
+
+    .ga-hero__stat {
+        gap: 6px;
+        padding-inline: 4px;
+    }
+
+        .ga-hero__stat svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .ga-hero__stat strong {
+            font-size: 17px;
+        }
+
+        .ga-hero__stat span {
+            font-size: 9px;
+            overflow-wrap: anywhere;
+        }
+
+    .ga-hero__art {
+        min-height: 410px;
+        margin-top: 4px;
+    }
+
+    .ga-hero__main-photo {
+        top: 5%;
+        left: 5%;
+        width: 62%;
+        height: 88%;
+    }
+
+    .ga-hero__paint {
+        top: 8%;
+        left: 0;
+        width: 75%;
+        height: 77%;
+    }
+
+    .ga-hero__side-photos {
+        top: 27%;
+        width: 38%;
+        gap: 8px;
+    }
+
+    .ga-hero__side-photo {
+        height: 95px;
+        border-width: 4px;
+        border-radius: 12px;
+    }
+
+    .ga-hero__handwriting {
+        top: 0;
+        right: 0;
+        font-size: 15px;
+    }
+
+    .ga-hero__heart-doodle {
+        top: 8%;
+        left: 0;
+        width: 60px;
+        height: 60px;
+    }
+
+    .ga-hero__leaf-doodle {
+        right: 27%;
+        bottom: 2%;
+        width: 42px;
+        height: 70px;
+    }
+}
+
+@media (max-width: 380px) {
+    .ga-hero__inner {
+        width: calc(100% - 24px);
+    }
+
+    .ga-hero__title {
+        font-size: 37px;
+    }
+
+    .ga-hero__actions {
+        align-items: stretch;
+    }
+
+    .ga-hero__button {
+        padding-inline: 12px;
+        font-size: 12px;
+    }
+
+    .ga-hero__art {
+        min-height: 350px;
+    }
+
+    .ga-hero__side-photo {
+        height: 78px;
+    }
+
+    .ga-hero__stat span {
+        font-size: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ga-hero__button {
+        transition: none;
+    }
+}
+
+
+
+/* ---------- Section header (Featured Causes, What We Do) ---------- */
+
+.ga-section-head {
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.ga-section-head__eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--color-primary);
+}
+
+.ga-section-head__title {
+  margin: 0;
+  font-size: var(--fs-h2);
+}
+
+/* The dark band uses the on-dark palette (DESIGN 4, What We Do). */
+.ga-section-head--on-dark .ga-section-head__eyebrow {
+  color: var(--color-primary-on-dark);
+}
+
+.ga-section-head--on-dark .ga-section-head__title {
+  color: var(--color-on-dark);
+}
+
+/* ---------- Featured Causes ---------- */
+
+.ga-featured {
+  padding-block: var(--section-py);
+  background-color: var(--color-bg);
+}
+
+/* The shared card grid is already three/two/one columns with equal gaps, and the Cause Card
+   composition keeps the amounts and Donate action aligned at the bottom of every card. */
+.ga-featured__grid {
+  align-items: stretch;
+}
+
+.ga-featured__more {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+
+.ga-featured__empty {
+  margin: 0;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* ---------- What We Do / Mission pillars ---------- */
+
+.ga-mission {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--section-py);
+  background-color: var(--color-surface-dark);
+}
+
+/* An owner photo sits behind the shared overlay as subtle texture; when the file is missing this
+   element is not rendered and the dark surface is the approved fallback (DESIGN 4). */
+.ga-mission__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ga-mission__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-overlay);
+}
+
+.ga-mission__inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* A large approved gap from the header to the pillars (DESIGN 4). */
+.ga-mission__head {
+  margin-bottom: var(--space-8);
+}
+
+.ga-mission__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* Equal-height pillars with the link pushed to the bottom (DESIGN 4). */
+.ga-mission__pillar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: var(--space-5);
+  text-align: center;
+}
+
+.ga-mission__pillar + .ga-mission__pillar {
+  border-top: 1px solid var(--color-border-on-dark);
+}
+
+.ga-mission__icon {
+  display: inline-flex;
+  margin-bottom: var(--space-3);
+  color: var(--color-primary-on-dark);
+}
+
+.ga-mission__title {
+  margin: 0 0 var(--space-2);
+  color: var(--color-on-dark);
+}
+
+.ga-mission__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin: 0 0 var(--space-5);
+  max-width: calc(var(--container-max) * 0.25);
+  color: var(--color-on-dark-muted);
+}
+
+.ga-mission__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: auto;
+  font-weight: var(--fw-medium);
+  color: var(--color-primary-on-dark);
+  text-decoration: none;
+}
+
+.ga-mission__link:hover,
+.ga-mission__link:focus-visible {
+  color: var(--color-on-dark);
+  text-decoration: underline;
+}
+
+/* Focus on the dark band uses the light focus colour (DESIGN 4). */
+.ga-mission :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+/* Tablet keeps the three columns with compact padding; the vertical dividers sit between the
+   pillars and match the pillar content height, never the section height (DESIGN 4). */
+@media (min-width: 768px) {
+  .ga-mission__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ga-mission__pillar {
+    padding: 0 var(--space-5);
+  }
+
+  .ga-mission__pillar + .ga-mission__pillar {
+    border-top: 0;
+    border-left: 1px solid var(--color-border-on-dark);
+  }
+}
+
+/* ---------- Welcome (About introduction) ---------- */
+
+.ga-welcome {
+  padding-block: var(--section-py);
+  background-color: var(--color-bg);
+}
+
+.ga-welcome__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+/* The collage keeps the design's overlap: a primary frame behind the portrait photo's top-left corner and
+   a landscape photo over its bottom-left corner, both extending past the photo. The padding is the part
+   that shows beyond the main photo, so nothing leaves the page. */
+.ga-welcome__collage {
+  --ga-collage-gutter: var(--space-3);
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--container-max) * 0.45);
+  margin-inline: auto;
+  padding: var(--ga-collage-gutter) 0 var(--space-3) var(--ga-collage-gutter);
+}
+
+.ga-welcome__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* DESIGN 4: about 70% of the main photo, which is the collage width minus its gutter. */
+  width: calc((100% - var(--ga-collage-gutter)) * 0.7);
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-primary);
+}
+
+.ga-welcome__main,
+.ga-welcome__main--empty {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  margin-left: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+}
+
+.ga-welcome__main {
+  object-fit: cover;
+}
+
+.ga-welcome__main--empty {
+  background-color: var(--color-primary-soft);
+}
+
+.ga-welcome__secondary,
+.ga-welcome__secondary--empty {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: 0;
+  /* DESIGN 4: about 55% of the main photo. */
+  width: calc((100% - var(--ga-collage-gutter)) * 0.55);
+  aspect-ratio: 4 / 3;
+  border: var(--space-1) solid var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.ga-welcome__secondary {
+  object-fit: cover;
+}
+
+.ga-welcome__secondary--empty {
+  background-color: var(--color-primary-soft);
+}
+
+.ga-welcome__eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--color-primary);
+}
+
+.ga-welcome__title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: var(--color-heading);
+}
+
+/* DESIGN 4 breaks the heading after "each other" on desktop only. */
+.ga-welcome__break {
+  display: none;
+}
+
+/* DESIGN 4 asks for a measure of about 60 to 65 characters; expressed as a share of the container token. */
+.ga-welcome__lead {
+  margin: 0 0 var(--space-5);
+  max-width: calc(var(--container-max) * 0.55);
+  font-size: var(--fs-body);
+  color: var(--color-text-muted);
+}
+
+.ga-welcome__bars {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ga-welcome__bar {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.ga-welcome__bar-label {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--color-primary);
+}
+
+.ga-welcome__progress {
+  margin-top: var(--space-1);
+}
+
+.ga-welcome__cta {
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 992px) {
+  .ga-welcome__grid {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .ga-welcome__collage {
+    --ga-collage-gutter: var(--space-5);
+    max-width: none;
+    margin-inline: 0;
+    padding: var(--space-5) 0 var(--space-3) var(--ga-collage-gutter);
+  }
+
+  .ga-welcome__break {
+    display: inline;
+  }
+}
+
+/* ---------- Partner NGOs (DESIGN 4) ---------- */
+
+.ga-ngos {
+  padding-block: var(--section-py);
+  background-color: var(--color-surface);
+}
+
+/* Mobile centres the header; the listing action is then the outline button below the cards. */
+.ga-ngos__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.ga-ngos__eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--color-primary);
+}
+
+.ga-ngos__title {
+  margin: 0 0 var(--space-2);
+  color: var(--color-heading);
+}
+
+.ga-ngos__subtitle {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+}
+
+/* Desktop only: the "View all NGOs" link at the right end of the header row (DESIGN 4). */
+.ga-ngos__all-link {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.ga-ngos__all-link:hover,
+.ga-ngos__all-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* Tablet and mobile: the outline pill centred below the cards (DESIGN 4). */
+.ga-ngos__all-btn {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+
+.ga-ngos__grid {
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .ga-ngos__head {
+    text-align: left;
+  }
+}
+
+@media (min-width: 992px) {
+  .ga-ngos__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .ga-ngos__all-link {
+    display: inline-flex;
+  }
+
+  .ga-ngos__all-btn {
+    display: none;
+  }
+}
+
+/* ---------- Our Programmes (DESIGN 4) ---------- */
+
+.ga-programmes {
+  padding-block: var(--section-py);
+  background-color: var(--color-bg);
+}
+
+.ga-programmes__head {
+  text-align: center;
+}
+
+.ga-programmes__badge {
+  display: inline-block;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--color-primary-dark);
+  background-color: var(--color-primary-soft);
+}
+
+.ga-programmes__title {
+  margin: 0 0 var(--space-3);
+  color: var(--color-heading);
+}
+
+/* DESIGN 4 asks for a two-line measure of about 620px; expressed as a share of the container token. */
+.ga-programmes__lead {
+  margin: 0 auto;
+  max-width: calc(var(--container-max) * 0.52);
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+}
+
+/* A medium approved gap before the chips (DESIGN 4). */
+.ga-programmes__filters {
+  margin-top: var(--space-5);
+}
+
+/* One centred chip row on wide screens and a single scrollable row on mobile; never wrapped. */
+.ga-programmes__chips {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 0 var(--space-1);
+  overflow-x: auto;
+  list-style: none;
+}
+
+/* Hide scrollbar for programme category chips */
+.ga-programmes__chips {
+    scrollbar-width: none;       /* Firefox */
+    -ms-overflow-style: none;    /* Legacy Edge */
+}
+
+.ga-programmes__chips::-webkit-scrollbar {
+    display: none;               /* Chrome, Edge, Safari */
+}
+
+.ga-programmes__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-touch);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+  text-decoration: none;
+}
+
+.ga-programmes__chip:hover,
+.ga-programmes__chip:focus-visible {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* The chip that produced the current tiles is filled; the text still carries the state (DESIGN 4). */
+.ga-programmes__chip.is-current {
+  border-color: var(--color-primary);
+  color: var(--color-on-dark);
+  background-color: var(--color-primary);
+}
+
+/* A large approved gap from the chips to the tiles (DESIGN 4). */
+.ga-programmes__grid {
+  margin-top: var(--space-7);
+}
+
+.ga-programmes__empty {
+  margin: var(--space-7) 0 0;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.ga-programmes__more {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .ga-programmes__chips {
+    justify-content: center;
+  }
+}
+
+/* ---------- Testimonials (DESIGN 4) ---------- */
+
+.ga-testimonials {
+  padding-block: var(--section-py);
+  background-color: var(--color-bg);
+}
+
+/* Tablet and mobile stack the intro above the carousel; desktop puts them side by side. */
+.ga-testimonials__grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.ga-testimonials__eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--color-primary);
+}
+
+.ga-testimonials__title {
+  margin: 0;
+  color: var(--color-heading);
+}
+
+/* Lets the flex track shrink inside the grid column instead of widening the page. */
+.ga-testimonials__carousel {
+  min-width: 0;
+}
+
+/* Native horizontal scrolling with one-card snapping (DESIGN 4); no carousel library. The focus ring
+   appears only once site.js makes the region focusable, which happens only while it can scroll. */
+/* No padding here: a scroll container's padding becomes part of its scroll origin, so the track
+   would start at scrollLeft 4 instead of 0 and Previous would not be disabled at the first card. */
+.ga-testimonials__track {
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  /* The owner asked for no visible horizontal scrollbar; the track still scrolls by touch, wheel,
+     keyboard and the Previous/Next controls. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ga-testimonials__track::-webkit-scrollbar {
+  display: none;
+}
+
+.ga-testimonials__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* The card is not clickable and has no hover movement (DESIGN 4); it only fills its slide. */
+.ga-testimonials__slide .ga-testimonial {
+  height: 100%;
+}
+
+.ga-testimonials__controls {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* The controls exist only once JavaScript has measured the carousel, and only while it can scroll. */
+.ga-testimonials.is-enhanced.is-scrollable .ga-testimonials__controls {
+  display: flex;
+}
+
+.ga-testimonials__nav {
+  display: grid;
+  place-items: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  transition: color var(--transition-base), border-color var(--transition-base);
+}
+
+.ga-testimonials__nav:hover:not([aria-disabled="true"]),
+.ga-testimonials__nav:focus-visible {
+  border-color: var(--color-primary);
+}
+
+/* site.js marks the ends with aria-disabled (DESIGN 4 allows either) so keyboard focus stays put. */
+.ga-testimonials__nav:disabled,
+.ga-testimonials__nav[aria-disabled="true"] {
+  opacity: 0.55;
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.ga-testimonials__status {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+}
+
+/* Tablet: the intro sits above the carousel, the controls below it at its left edge. */
+@media (min-width: 768px) {
+  .ga-testimonials__controls {
+    justify-content: flex-start;
+  }
+
+  .ga-testimonials__status {
+    display: none;
+  }
+}
+
+/* DESIGN 4 asks for two cards per view on the wider tablets; 880px is the midpoint of the approved
+   768px to 991px band (the design names no breakpoint inside it, so this value is recorded in TASKS
+   Section 4 as a pending owner confirmation). */
+@media (min-width: 880px) {
+  .ga-testimonials__slide {
+    flex-basis: calc((100% - var(--space-5)) / 2);
+  }
+}
+
+/* Desktop: the intro takes about a third and the carousel the rest, with two cards per view. */
+@media (min-width: 992px) {
+  .ga-testimonials__grid {
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: var(--space-7);
+  }
+}
+
+/* DESIGN 4: a programmatic move is instant under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .ga-testimonials__track {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Our Partners logo marquee (owner layout, 24 Oct 2026) ---------- */
+
+/* A compact strip directly below Our Programmes. It adds no section fill or heading: the page
+   background shows through and only the logos are visible. */
+.ga-partners {
+  padding-block: var(--space-6);
+  background-color: transparent;
+}
+
+.ga-partners__viewport {
+  overflow: hidden;
+}
+
+/* No JavaScript or reduced motion: a centred wrapping static row. */
+.ga-partners__track {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.ga-partners__set {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ga-partners__duplicate {
+  display: none;
+}
+
+/* Logos only: no tile fill, border, or padding. The minimum width keeps the two-set loop wider than
+   the viewport when only a few partners exist, so no blank gap appears mid-scroll. */
+.ga-partners__tile {
+  display: grid;
+  place-items: center;
+  min-width: calc(var(--space-7) * 3);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/*.ga-partners__logo {
+  max-width: calc(var(--space-7) * 3);
+  width: auto;
+  height: var(--size-logo-h);
+  object-fit: contain;
+}*/
+
+
+/* Partner logos: responsive sizing */
+/*.ga-partners__logo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 110px;
+  object-fit: contain;
+}*/
+
+/* Mobile phones */
+@media (max-width: 767.98px) {
+  .ga-partners__tile {
+    min-width: 150px;
+  }
+
+/*  .ga-partners__logo {
+    max-width: 160px;
+    height: 80px;
+  }*/
+}
+
+/* Tablets */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .ga-partners__tile {
+    min-width: 180px;
+  }
+
+  .ga-partners__logo {
+    max-width: 190px;
+    height: 95px;
+  }
+}
+
+/* Desktop and large screens */
+@media (min-width: 992px) {
+  .ga-partners__tile {
+    min-width: 220px;
+  }
+
+  .ga-partners__logo {
+    max-width: 220px;
+    height: 110px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* Partner logos: responsive sizing */
+.ga-partners__logo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 110px;
+  object-fit: contain;
+}
+
+/* Mobile phones */
+@media (max-width: 767.98px) {
+  .ga-partners__tile {
+    min-width: 150px;
+  }
+
+  .ga-partners__logo {
+    max-width: 160px;
+    height: 80px;
+  }
+}
+
+/* Tablets */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .ga-partners__tile {
+    min-width: 180px;
+  }
+
+  .ga-partners__logo {
+    max-width: 190px;
+    height: 95px;
+  }
+}
+
+/* Desktop and large screens */
+@media (min-width: 992px) {
+  .ga-partners__tile {
+    min-width: 220px;
+  }
+
+  .ga-partners__logo {
+    max-width: 220px;
+    height: 110px;
+  }
+}
+
+
+
+/* The owner adds logo files later; until then each partner shows its name as a quiet wordmark. */
+.ga-partners__placeholder {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.ga-partners__controls {
+  display: none;
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+
+.ga-partners__pause {
+  display: grid;
+  place-items: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+.ga-partners__pause:hover,
+.ga-partners__pause:focus-visible {
+  border-color: var(--color-primary);
+}
+
+.ga-partners__icon--play {
+  display: none;
+}
+
+.ga-partners__pause[aria-pressed="true"] .ga-partners__icon--pause {
+  display: none;
+}
+
+.ga-partners__pause[aria-pressed="true"] .ga-partners__icon--play {
+  display: block;
+}
+
+/* site.js adds is-marquee only when motion is allowed, so the static row is the no-JavaScript state. */
+.ga-partners.is-marquee .ga-partners__track {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: max-content;
+  gap: 0;
+  animation: ga-partners-scroll var(--marquee-duration) linear infinite;
+}
+
+/* The padding is the gap between the two sets, so -50% is exactly one full set and the loop is seamless. */
+.ga-partners.is-marquee .ga-partners__set {
+  flex-wrap: nowrap;
+  padding-right: var(--space-6);
+}
+
+.ga-partners.is-marquee .ga-partners__duplicate {
+  display: flex;
+}
+
+.ga-partners.is-marquee .ga-partners__viewport {
+  mask-image: linear-gradient(to right, transparent 0, var(--color-text) 6%, var(--color-text) 94%, transparent 100%);
+}
+
+.ga-partners.is-marquee .ga-partners__controls {
+  display: flex;
+}
+
+.ga-partners.is-marquee .ga-partners__viewport:hover .ga-partners__track,
+.ga-partners.is-marquee .ga-partners__viewport.is-paused .ga-partners__track {
+  animation-play-state: paused;
+}
+
+@keyframes ga-partners-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ga-partners {
+    padding-block: var(--space-5);
+  }
+
+  .ga-partners__tile {
+    min-width: calc(var(--space-7) * 2);
+  }
+
+/*  .ga-partners__logo {
+    max-width: calc(var(--space-7) * 2);
+    height: calc(var(--size-logo-h) * 2 / 3);
+  }*/
+
+  .ga-partners__placeholder {
+    font-size: var(--fs-body);
+  }
+}
+
+/* DESIGN 4: no marquee under reduced motion, with no duplicate set and no control. */
+@media (prefers-reduced-motion: reduce) {
+  .ga-partners.is-marquee .ga-partners__track {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    animation: none;
+  }
+
+  .ga-partners.is-marquee .ga-partners__set {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+
+  .ga-partners.is-marquee .ga-partners__duplicate,
+  .ga-partners.is-marquee .ga-partners__controls {
+    display: none;
+  }
+}
+
+/* Partner logos: responsive sizing */
+.ga-partners__logo {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 110px;
+    object-fit: contain;
+}
+
+/* Mobile phones */
+@media (max-width: 767.98px) {
+    .ga-partners__tile {
+        min-width: 150px;
+    }
+
+    .ga-partners__logo {
+        max-width: 160px;
+        height: 80px;
+    }
+}
+
+/* Tablets */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .ga-partners__tile {
+        min-width: 180px;
+    }
+
+    .ga-partners__logo {
+        max-width: 190px;
+        height: 95px;
+    }
+}
+
+/* Desktop and large screens */
+@media (min-width: 992px) {
+    .ga-partners__tile {
+        min-width: 220px;
+    }
+
+    .ga-partners__logo {
+        max-width: 220px;
+        height: 110px;
+    }
+}

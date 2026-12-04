@@ -1,0 +1,154 @@
+@model E_project.ViewModels.Gallery.GalleryIndexViewModel
+
+@{
+    ViewData["Title"] = "Gallery";
+}
+
+@if (Model.HasSlides)
+{
+    <section class="ga-gallery-hero"
+             data-ga-carousel
+             role="region"
+             aria-roledescription="carousel"
+             aria-label="Gallery stories">
+
+        <div class="ga-gallery-hero__viewport">
+            <ul class="ga-gallery-hero__track"
+                data-ga-carousel-track
+                aria-live="off">
+
+                @for (var index = 0; index < Model.Slides.Count; index++)
+                {
+                    var slide = Model.Slides[index];
+                    var isFirst = index == 0;
+
+                    <li class="ga-gallery-hero__slide@(isFirst ? " is-active" : "")"
+                        data-ga-slide
+                        role="group"
+                        aria-roledescription="slide"
+                        aria-label="@(index + 1) of @Model.Slides.Count"
+                        aria-hidden="@(isFirst ? "false" : "true")"
+                        inert="@(!isFirst ? "" : null)">
+
+                        <img class="ga-gallery-hero__image"
+                             src="@slide.ImagePath"
+                             alt=""
+                             loading="@(isFirst ? "eager" : "lazy")"
+                             fetchpriority="@(isFirst ? "high" : null)" />
+
+                        <div class="ga-gallery-hero__shade" aria-hidden="true"></div>
+
+                        <div class="ga-gallery-hero__layout">
+                            <div class="ga-container ga-gallery-hero__inner">
+
+                                <div class="ga-gallery-hero__copy">
+                                    @* <span class="ga-gallery-hero__eyebrow">
+                                        Our Gallery
+                                    </span> *@
+
+                                    <h1 class="ga-gallery-hero__title">
+                                        @slide.Title
+                                    </h1>
+
+                                    <p class="ga-gallery-hero__description">
+                                        @slide.ShortDescription
+                                    </p>
+
+                                    <div class="ga-gallery-hero__actions">
+                                        <a class="ga-gallery-btn ga-gallery-btn--primary"
+                                           href="@slide.Url">
+                                            <svg aria-hidden="true" viewBox="0 0 24 24"
+                                                 width="19" height="19" fill="none"
+                                                 stroke="currentColor" stroke-width="1.8">
+                                                <path d="M12 20s-7-4.35-7-9a4 4 0 017-2.65A4 4 0 0119 11c0 4.65-7 9-7 9z" />
+                                            </svg>
+                                            <span>Support the Cause</span>
+                                            <span aria-hidden="true"></span>
+                                        </a>
+
+                                        <a class="ga-gallery-btn ga-gallery-btn--outline"
+                                           href="#gallery-stories-title">
+                                            Browse Gallery
+                                            <span aria-hidden="true"></span>
+                                        </a>
+                                    </div>
+
+                                    <div class="ga-gallery-hero__slide-caption">
+                                        <span class=""></span>
+                                        <span>@slide.NgoName</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        @if (Model.HasControls)
+        {
+            <button class="ga-gallery-hero__arrow ga-gallery-hero__arrow--prev"
+                    type="button"
+                    data-ga-carousel-prev
+                    aria-label="Previous slide">
+                <span aria-hidden="true">←</span>
+            </button>
+
+            <button class="ga-gallery-hero__arrow ga-gallery-hero__arrow--next"
+                    type="button"
+                    data-ga-carousel-next
+                    aria-label="Next slide">
+                <span aria-hidden="true">→</span>
+            </button>
+
+            <div class="ga-gallery-hero__controls"
+                 role="group"
+                 aria-label="Choose gallery slide">
+
+                @for (var index = 0; index < Model.Slides.Count; index++)
+                {
+                    var isFirst = index == 0;
+
+                    <button class="ga-gallery-hero__dot@(isFirst ? " is-active" : "")"
+                            type="button"
+                            data-ga-carousel-dot
+                            data-index="@index"
+                            aria-label="Go to slide @(index + 1) of @Model.Slides.Count"
+                            aria-current="@(isFirst ? "true" : null)">
+                        <span></span>
+                    </button>
+                }
+
+                @* <button class="ga-gallery-hero__toggle"
+                        type="button"
+                        data-ga-carousel-toggle
+                        aria-pressed="false"
+                        aria-label="Pause slideshow">
+                    <span class="ga-gallery-hero__pause-icon" aria-hidden="true">Ⅱ</span>
+                    <span class="ga-gallery-hero__play-icon" aria-hidden="true">▶</span>
+                </button> *@
+            </div>
+        }
+    </section>
+}
+<section class="ga-gallery-stories">
+    <div class="ga-container">
+        <div class="ga-pinterest-grid">
+            @foreach (var story in Model.Stories)
+            {
+                @if (!string.IsNullOrWhiteSpace(story.ImageUrl))
+                {
+                    <div class="ga-pinterest-item">
+                        <img src="@story.ImageUrl"
+                             alt="@story.ImageAlt"
+                             loading="lazy" />
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+
+
+

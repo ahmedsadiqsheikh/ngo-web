@@ -1,0 +1,105 @@
+@model E_project.ViewModels.About.AboutAchievementsViewModel
+@*
+    Our Achievements (about-subpages-design.md Section 5): the shared inner page header, the stored intro
+    with the four live figures, the milestone timeline grouped by year, the three newest stories, and the
+    page CTA. No About sub-navigation.
+*@
+@{
+    ViewData["Title"] = Model.Page.Title;
+
+    var emptyState = new E_project.ViewModels.Shared.EmptyStateModel(
+        "Our milestones will appear here soon.",
+        null,
+        "programme");
+}
+
+<partial name="_PageHeader" model="Model.Page" />
+
+<section class="ga-achieve" aria-labelledby="achieve-figures-title">
+    <div class="ga-container">
+        @if (Model.Paragraphs.Count > 0)
+        {
+            <div class="ga-achieve__intro">
+                @foreach (var paragraph in Model.Paragraphs)
+                {
+                    <p class="ga-achieve__intro-text">@paragraph</p>
+                }
+            </div>
+        }
+
+        <h2 class="ga-visually-hidden" id="achieve-figures-title">Our figures</h2>
+
+        <dl class="ga-achieve__stats">
+            @foreach (var stat in Model.Stats)
+            {
+                <div class="ga-achieve__stat">
+                    <dd class="ga-achieve__stat-value">@stat.Value</dd>
+                    <dt class="ga-achieve__stat-label">@stat.Label</dt>
+                </div>
+            }
+        </dl>
+    </div>
+</section>
+
+<section class="ga-journey" aria-labelledby="journey-title">
+    <div class="ga-container">
+        <header class="ga-journey__header">
+            <h2 class="ga-journey__title" id="journey-title">Our journey</h2>
+        </header>
+
+        @if (Model.Years.Count == 0)
+        {
+            <partial name="_EmptyState" model="emptyState" />
+        }
+        else
+        {
+            <div class="ga-timeline">
+                @foreach (var year in Model.Years)
+                {
+                    <div class="ga-timeline__group">
+                        <p class="ga-timeline__year">@year.Year</p>
+
+                        <ol class="ga-timeline__list">
+                            @foreach (var milestone in year.Milestones)
+                            {
+                                <li class="ga-timeline__item">
+                                    <span class="ga-timeline__dot" aria-hidden="true"></span>
+
+                                    <article class="ga-timeline__card">
+                                        <h3 class="ga-timeline__card-title">@milestone.Title</h3>
+
+                                        @if (!string.IsNullOrWhiteSpace(milestone.Description))
+                                        {
+                                            <p class="ga-timeline__text">@milestone.Description</p>
+                                        }
+                                    </article>
+                                </li>
+                            }
+                        </ol>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+@if (Model.Stories.Count > 0)
+{
+    <section class="ga-moments" aria-labelledby="moments-title">
+        <div class="ga-container">
+            <header class="ga-moments__header">
+                <h2 class="ga-moments__title" id="moments-title">Moments we are proud of</h2>
+                <a class="ga-btn ga-btn--outline ga-btn--pill ga-moments__all" href="@Model.GalleryUrl">View gallery</a>
+            </header>
+
+            <div class="ga-moments__grid">
+                @foreach (var story in Model.Stories)
+                {
+                    <partial name="_StoryCard" model="story" />
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<partial name="_CtaBand" model="Model.Cta" />

@@ -1,0 +1,41 @@
+@model E_project.ViewModels.Programs.ProgramListViewModel
+
+@{
+    ViewData["Title"] = "Our Programmes";
+}
+
+<partial name="_PageHeader" model="Model.Header" />
+
+<section class="ga-programs">
+    <div class="ga-container">
+
+        <div class="ga-programs__controls">
+            <nav class="ga-programs__status" aria-label="Programme status">
+                @foreach (var option in Model.StatusOptions)
+                {
+                    <a class="ga-programs__status-link@(option.IsSelected ? " is-current" : null)"
+                       href="@option.Url"
+                       aria-current="@(option.IsSelected ? "true" : null)">@option.Label</a>
+                }
+            </nav>
+        </div>
+
+        @if (Model.EmptyState is not null)
+        {
+            <partial name="_EmptyState" model="Model.EmptyState" />
+        }
+        else
+        {
+            <div class="ga-programs__grid">
+                @foreach (var programme in Model.Programs)
+                {
+                    <partial name="_ProgramCard" model="programme" />
+                }
+            </div>
+
+            <partial name="_Pagination" model="Model.Pagination" />
+        }
+    </div>
+</section>
+
+<partial name="_CtaBand" model="Model.Cta" />

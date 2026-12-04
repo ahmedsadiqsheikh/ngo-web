@@ -1,0 +1,12 @@
+@model SystemPageModel
+@{
+    ViewData["Title"] = Model.DocumentTitle;
+
+    // DESIGN 6.15: an Admin-area request shows the same system page inside the Admin layout. The layout
+    // search cannot find the Admin layout from a non-area view, so the qualified path is used.
+    if (ViewData["UseAdminLayout"] as bool? == true)
+    {
+        Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    }
+}
+<partial name="_SystemPage" model="Model" />

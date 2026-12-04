@@ -1,0 +1,15 @@
+@model PageHeaderModel
+
+<header class="ga-myaccount__header">
+    @if (Model.Breadcrumbs is { Count: > 0 })
+    {
+        <partial name="_Breadcrumb" model="Model.Breadcrumbs" />
+    }
+
+    <h1 class="ga-myaccount__title">@Model.Title</h1>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Subtitle))
+    {
+        <p class="ga-myaccount__subtitle">@Model.Subtitle</p>
+    }
+</header>

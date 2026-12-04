@@ -1,0 +1,2314 @@
+/* ============================================================================
+   Give-AID base stylesheet (DESIGN 1.5 buttons, DESIGN 6.4 account/forms).
+   Loaded after tokens.css. Every color, font, size, and spacing value is a
+   token from tokens.css (DESIGN 1.1); the only literals here are 0, 1px
+   borders, percentages, media-query breakpoints, and one placeholder spinner
+   duration (see the loading-state note below). Components introduced by
+   later tasks (navbar, footer, cards, badges, toasts) extend these classes
+   rather than adding new color/size values.
+   ========================================================================== */
+
+/* --- 1. Base and typography (DESIGN 1.3) --------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  color: var(--color-heading);
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); }
+
+p {
+  margin: 0 0 var(--space-4);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- 2. Container (DESIGN 1.4 --container-max / --container-pad) ---------- */
+.ga-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* --- 3. Focus ring (DESIGN 1.4) ------------------------------------------
+   The outline and its offset are keyboard-only (:focus-visible) so pointer
+   users do not see the ring; contrast comes from --color-focus. */
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+/* --- 4. Buttons (DESIGN 1.5) --------------------------------------------- */
+.ga-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch);
+  padding-inline: var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+/* Sizes and shapes used by the approved page designs (full-width, pill, large). */
+.ga-btn--lg { min-height: var(--size-touch-lg); }
+.ga-btn--pill { border-radius: var(--radius-pill); }
+.ga-btn--block { width: 100%; }
+
+/* Primary: green fill, white text (main non-donation actions). */
+.ga-btn--primary {
+  color: var(--color-on-dark);
+  background-color: var(--color-primary);
+}
+
+.ga-btn--primary:hover {
+  color: var(--color-on-dark);
+  background-color: var(--color-primary-dark);
+}
+
+/* Donate: orange fill, dark text (the only orange; Donate actions only). */
+.ga-btn--donate {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+}
+
+.ga-btn--donate:hover {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent-dark);
+}
+
+/* Outline: transparent, green border/text; fills green on hover. */
+.ga-btn--outline {
+  color: var(--color-primary);
+  background-color: transparent;
+  border-color: var(--color-primary);
+}
+
+.ga-btn--outline:hover {
+  color: var(--color-on-dark);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* Link: text-style action. */
+.ga-btn--link {
+  padding-inline: 0;
+  color: var(--color-primary);
+  background-color: transparent;
+  text-decoration: none;
+}
+
+.ga-btn--link:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Light: for dark surfaces (footer and dark bands). */
+.ga-btn--light {
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+.ga-btn--light:hover {
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+/* Google: white fill, neutral border (Register and Login only). */
+.ga-btn--google {
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.ga-btn--google:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* Disabled: dimmed and not clickable (DESIGN 9.11). */
+.ga-btn:disabled,
+.ga-btn[aria-disabled="true"] {
+  opacity: 50%;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Loading: a spinner replaces the interaction while a form submits (DESIGN
+   9.11). DESIGN defines no spinner timing token and the --transition-* tokens
+   carry an easing with their duration ("600ms ease"), which is invalid inside
+   the animation shorthand; the 0.75s below is a placeholder duration recorded
+   as an open question (TASKS Section 4) until the owner approves a value. */
+.ga-btn.is-loading {
+  cursor: progress;
+  pointer-events: none;
+}
+
+.ga-btn.is-loading::after {
+  content: "";
+  width: var(--fs-base);
+  height: var(--fs-base);
+  border: var(--size-accent-bar) solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: ga-spin 0.75s linear infinite;
+}
+
+@keyframes ga-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- 5. Forms: fields and validation (DESIGN 6.4 / 6.2) ------------------ */
+.ga-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.ga-label {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--color-heading);
+}
+
+.ga-required {
+  color: var(--color-error);
+}
+
+.ga-control {
+  width: 100%;
+  min-height: var(--size-touch-lg);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-snug);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  transition: border-color var(--transition-fast);
+}
+
+.ga-control::placeholder {
+  color: var(--color-text-muted);
+}
+
+.ga-control:focus {
+  border-color: var(--color-primary);
+}
+
+textarea.ga-control {
+  resize: vertical;
+}
+
+.ga-control--invalid,
+.ga-control[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.ga-field-error {
+  font-size: var(--fs-small);
+  color: var(--color-error);
+}
+
+.ga-field-hint {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+/* Summary shown at the top of a form after a failed submit (role="alert"). */
+.ga-error-summary {
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+  color: var(--color-error);
+  background-color: var(--color-surface);
+}
+
+/* --- 6. Utilities -------------------------------------------------------- */
+/* Visually hidden but available to assistive technology (for example the
+   honeypot field, DESIGN 6.2). */
+.ga-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- 7. Reduced motion (DESIGN 1.1 and 1.8) ------------------------------
+   tokens.css already zeroes the transition durations and the lift distance at
+   this preference; the spinner is stopped here because it is an animation. */
+@media (prefers-reduced-motion: reduce) {
+  .ga-btn.is-loading::after {
+    animation: none;
+  }
+
+  * {
+    scroll-behavior: auto;
+  }
+}
+
+/* --- 8. Shared public layout (navbar and footer) --------------------------
+   An element that a tag helper renders (<a asp-action>, <form asp-*>, or
+   <img src="~/...">) never receives the CSS-isolation scope attribute, so a
+   view-scoped stylesheet cannot reach it (dotnet/aspnetcore#41507; the
+   .NET team's workaround is to style such a tag from a non-scoped place).
+   Those rules therefore live here, beside the other shared component styles;
+   every rule that can be scoped stays in _Navbar.cshtml.css /
+   _Footer.cshtml.css. Values are tokens only. */
+
+/* Skip link (DESIGN 2.1 and 8.2): the first focusable element in both layouts,
+   visually hidden until it takes focus. It is shared, so it lives here rather
+   than in the public layout's scoped stylesheet (TASKS P1-09). */
+.ga-skip-link {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-dropdown);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  /* Hidden until focused, but still in the tab order. */
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.ga-skip-link:focus-visible {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+
+/* Navbar logo (DESIGN 2.4): the owner-supplied file at wwwroot/images/logo.png. */
+.ga-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.ga-logo__img {
+  display: block;
+  width: auto;
+  height: var(--size-logo-h);
+}
+
+/* Footer newsletter form (DESIGN 2.5): field above the button on small screens,
+   one row from 992px up. */
+.ga-footer__newsletter-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.ga-footer__newsletter-form > .ga-btn {
+  min-height: var(--size-touch-lg);
+}
+
+/* Footer brand link (DESIGN 2.5). */
+.ga-footer__brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-touch);
+  margin-bottom: var(--space-3);
+  color: var(--color-on-dark);
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+
+.ga-footer__brand-link:hover,
+.ga-footer__brand-link:focus-visible {
+  color: var(--color-on-dark);
+}
+
+.ga-footer__brand-link img {
+  width: var(--space-7);
+  height: var(--space-7);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  object-fit: contain;
+}
+
+/* Footer About Us and Explore links (DESIGN 2.5): at least --size-touch tall. */
+.ga-footer__nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  color: var(--color-on-dark-muted);
+  font-size: var(--fs-small);
+  text-decoration: none;
+}
+
+.ga-footer__nav a:hover,
+.ga-footer__nav a:focus-visible {
+  color: var(--color-on-dark);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+@media (min-width: 992px) {
+  .ga-footer__newsletter-form {
+    flex-direction: row;
+    align-items: flex-start;
+    min-width: 40%;
+  }
+}
+
+/* Navbar menu links, dropdown panels, and mobile links (DESIGN 2.4; TASKS P1-04).
+   Every class below sits on an element the tag helpers render (the menu anchors,
+   the About Us panel items, the account links in the user menu, the Logout form
+   buttons, the mobile links and sublinks, and the compact Donate Now pill), so a
+   view-scoped stylesheet can never reach them (dotnet/aspnetcore#41507). They
+   live here for the same reason as the logo above; the panel and menu containers
+   are plain elements and stay in _Navbar.cshtml.css. Moved on 20 Oct 2026. */
+
+.ga-menu__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--size-touch-lg);
+  padding-inline: var(--space-2);
+  border: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  background-color: transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ga-menu__link:hover,
+.ga-menu__link:focus-visible {
+  color: var(--color-primary);
+}
+
+.ga-menu__link[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: var(--fw-medium);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: var(--space-1);
+}
+
+/* About Us panel items (DESIGN 2.4): the seven links. */
+.ga-panel__item {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.ga-panel__item:hover,
+.ga-panel__item:focus-visible {
+  background-color: var(--color-primary-soft);
+}
+
+.ga-panel__item-title {
+  display: block;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--color-heading);
+}
+
+.ga-panel__item:hover .ga-panel__item-title {
+  color: var(--color-primary);
+}
+
+.ga-panel__item-text {
+  display: block;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+/* Signed-in user menu (DESIGN 2.4 and 7.1) and its Logout button. */
+.ga-panel__list a,
+.ga-panel__link-button {
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  text-align: left;
+  color: var(--color-text);
+  background-color: transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ga-panel__list a:hover,
+.ga-panel__link-button:hover {
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+/* Compact row Donate Now pill (DESIGN 2.4). */
+.ga-btn--compact {
+  padding-inline: var(--space-4);
+  font-size: var(--fs-small);
+}
+
+/* Mobile panel links and the About Us sublinks (DESIGN 2.4): each row at least
+   --size-touch-lg high so the panel is usable with touch. */
+.ga-mobile__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--size-touch-lg);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  text-align: left;
+  color: var(--color-text);
+  background-color: transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ga-mobile__link:hover,
+.ga-mobile__link[aria-current="page"] {
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.ga-mobile__sublink {
+  display: block;
+  min-height: var(--size-touch);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.ga-mobile__sublink:hover {
+  color: var(--color-primary);
+}
+
+/* --- 9. Shared card components (DESIGN 9.10) -----------------------------
+   The card shell, chips, progress bar, and card grids reused by the NGO Card,
+   Cause Card, Programme tile and card, and Story card (TASKS P1-07). These are
+   shared because every page reuses them, so they live beside the other shared
+   styles rather than in one component's scoped stylesheet. Values are tokens
+   only; each component's own rules stay in its scoped stylesheet. */
+
+.ga-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+/* Card grids. Default: one column on mobile, two on tablet, three on desktop
+   (used by the NGO, Cause, Story, and Testimonial cards). The variants carry
+   their own per-breakpoint counts from DESIGN 4, and sit after the base rule in
+   each block so they win where both classes are present:
+   --4 = programme tiles (2 / 3 / 4); --2 = horizontal programme cards (1 / 1 / 2). */
+.ga-card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.ga-card-grid--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ga-card-grid--2 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .ga-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ga-card-grid--4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ga-card-grid--2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 992px) {
+  .ga-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ga-card-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ga-card-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Chips: category and NGO tags (DESIGN 9.10). */
+.ga-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  color: var(--color-primary-dark);
+  background-color: var(--color-primary-soft);
+}
+
+.ga-chip--muted {
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+/* Progress bar (DESIGN 4). The native <progress> element carries the progressbar
+   role and its value, so no inline width style (and no CSP exception) is needed;
+   the percentage text is a separate, aria-hidden span. */
+.ga-progress {
+  position: relative;
+  width: 100%;
+}
+
+.ga-progress__bar {
+  display: block;
+  width: 100%;
+  height: var(--space-4);
+  appearance: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-soft);
+}
+
+.ga-progress__bar::-webkit-progress-bar {
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-soft);
+}
+
+.ga-progress__bar::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+}
+
+.ga-progress__bar::-moz-progress-bar {
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+}
+
+.ga-progress__value {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+}
+
+.ga-progress__value--inside {
+  position: absolute;
+  top: 50%;
+  left: var(--space-2);
+  color: var(--color-on-dark);
+  transform: translateY(-50%);
+}
+
+.ga-progress__value--outside {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+/* Large progress variant (DESIGN 4, Home Welcome): a taller pill bar with the border-coloured track and
+   the primary fill. It keeps the shared percentage label (inside the fill, or below-right when the fill is
+   too small to hold it) because CSP forbids the inline width a centred label would need. */
+.ga-progress--lg .ga-progress__bar {
+  height: var(--space-5);
+  background-color: var(--color-border);
+}
+
+.ga-progress--lg .ga-progress__bar::-webkit-progress-bar {
+  background-color: var(--color-border);
+}
+
+.ga-progress--lg .ga-progress__bar::-webkit-progress-value {
+  background-color: var(--color-primary);
+}
+
+.ga-progress--lg .ga-progress__bar::-moz-progress-bar {
+  background-color: var(--color-primary);
+}
+
+/* Centered message card, shared by the system pages and the newsletter pages (DESIGN 6.15). The
+   measure follows the same token-only approach as the page header: half the container is about the
+   approved 560px. */
+.ga-message {
+  padding-block: var(--section-py);
+  padding-inline: var(--container-pad);
+  background-color: var(--color-bg);
+}
+
+.ga-message-card {
+  max-width: calc(var(--container-max) / 2);
+  margin-inline: auto;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  background-color: var(--color-surface);
+}
+
+.ga-message-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+@media (max-width: 767.98px) {
+  .ga-message-card {
+    padding: var(--space-5);
+  }
+
+  .ga-message-card__actions {
+    flex-direction: column;
+  }
+
+  .ga-message-card__actions .ga-btn {
+    width: 100%;
+  }
+}
+
+/* --- 10. Account pages (DESIGN 6.4) --------------------------------------
+   Shared by Register (P2-01), Login/Forgot Password/Reset Password (P2-02,
+   P2-04, P2-05), and Complete Profile (P2-06). The card measure follows the
+   same token-only approach as the message card: half the container is about
+   the approved 560px. The <form> and the tab links are tag-helper elements, so
+   their rules live here rather than in a view-scoped stylesheet
+   (dotnet/aspnetcore#41507). Values are tokens only. */
+.ga-account {
+  padding-block: var(--section-py);
+  padding-inline: var(--container-pad);
+  background-color: var(--color-bg);
+}
+
+.ga-account__card {
+  width: 100%;
+  max-width: calc(var(--container-max) / 2);
+  margin-inline: auto;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.ga-account__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-xl);
+}
+
+.ga-account__description {
+  margin-bottom: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.ga-account__form {
+  margin: 0;
+}
+
+/* Two fields per row from 768px up, one column below (DESIGN 6.4). The fields
+   carry their own bottom margin, so the grid only needs a column gap. */
+.ga-account__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--space-4);
+}
+
+.ga-account__footer {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.ga-account__footer a {
+  font-weight: var(--fw-medium);
+}
+
+.ga-account__summary-title {
+  margin-bottom: var(--space-2);
+  font-weight: var(--fw-semibold);
+}
+
+.ga-account__summary-list {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .ga-account__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ga-account__card {
+    padding: var(--space-5);
+  }
+}
+
+/* Show/hide password (DESIGN 6.4): an icon button inside the field with a
+   --size-touch target and a changing accessible name (site.js). */
+.ga-password {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ga-password .ga-control {
+  padding-right: var(--space-8);
+}
+
+.ga-password__toggle {
+  position: absolute;
+  right: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.ga-password__toggle:hover {
+  color: var(--color-primary);
+}
+
+/* Tab strip (DESIGN 6.4): three real links above the card, aligned with its
+   left edge; the current page's tab joins the card. Three equal segments on
+   mobile and natural widths from 768px up. The links are tag-helper anchors,
+   so the rules must live here (dotnet/aspnetcore#41507). */
+.ga-account__shell {
+  max-width: calc(var(--container-max) / 2);
+  margin-inline: auto;
+}
+
+/* Login, Forgot Password, and Reset Password use the narrower approved card
+   ("about 460px" in DESIGN 6.4); 40% of the container is about 456px. */
+.ga-account__shell--narrow {
+  max-width: calc(var(--container-max) * 0.4);
+}
+
+.ga-account__tabs {
+  display: flex;
+  margin-bottom: -1px;
+}
+
+.ga-account__tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-touch);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-text-muted);
+  background-color: var(--color-primary-soft);
+}
+
+.ga-account__tab:hover {
+  color: var(--color-primary-dark);
+}
+
+.ga-account__tab[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+  background-color: var(--color-surface);
+}
+
+@media (min-width: 768px) {
+  .ga-account__tabs {
+    display: inline-flex;
+  }
+
+  .ga-account__tab {
+    flex: 0 0 auto;
+    padding-inline: var(--space-5);
+  }
+}
+
+/* "Forgot your password?" under the password field (DESIGN 6.4). */
+.ga-account__forgot {
+  align-self: flex-end;
+  font-size: var(--fs-small);
+}
+
+/* Donation-history info note (DESIGN 6.4). */
+.ga-account__note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+}
+
+.ga-account__note svg {
+  flex: 0 0 auto;
+  color: var(--color-info);
+}
+
+.ga-account__note p {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+/* "or" divider and the Continue with Google form (DESIGN 6.4). The form is
+   tag-helper rendered, so its rule lives here. */
+.ga-or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+}
+
+.ga-or::before,
+.ga-or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--color-border);
+}
+
+.ga-account__google {
+  margin: 0;
+}
+
+/* --- 11. My Account shell and navigation (DESIGN 7.1) --------------------- */
+/* Two columns from 992px: a sticky navigation card on the left (about one
+   quarter) and the content on the right (about three quarters). Below that the
+   navigation sits above the content and its links become a sideways-scrolling
+   pill row, with Logout last. The links, form, and button are tag-helper
+   rendered, so these rules must live here (dotnet/aspnetcore#41507). */
+.ga-myaccount {
+  padding-block: var(--space-6);
+}
+
+.ga-myaccount__layout {
+  display: grid;
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.ga-myaccount__content {
+  min-width: 0;
+}
+
+.ga-myaccount__nav {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.ga-myaccount__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ga-myaccount__avatar {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-on-dark);
+  font-family: var(--font-heading);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+}
+
+.ga-myaccount__identity {
+  min-width: 0;
+}
+
+.ga-myaccount__name {
+  margin: 0;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--color-heading);
+  overflow-wrap: anywhere;
+}
+
+.ga-myaccount__email {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ga-myaccount__since {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}
+
+/* Below 992px the summary shrinks to one line: the name stays, the email and the
+   member-since line are hidden, and the avatar uses the smaller token size. */
+@media (max-width: 991.98px) {
+  .ga-myaccount__email,
+  .ga-myaccount__since {
+    display: none;
+  }
+
+  .ga-myaccount__user {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.ga-myaccount__links {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0 0 var(--space-1);
+  list-style: none;
+  overflow-x: auto;
+}
+
+.ga-myaccount__link,
+.ga-myaccount__logout-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  background-color: transparent;
+}
+
+.ga-myaccount__link:hover,
+.ga-myaccount__logout-button:hover {
+  color: var(--color-primary-dark);
+  background-color: var(--color-primary-soft);
+}
+
+.ga-myaccount__link[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+  background-color: var(--color-primary-soft);
+}
+
+.ga-myaccount__link svg,
+.ga-myaccount__logout-button svg {
+  flex: 0 0 auto;
+}
+
+.ga-myaccount__logout {
+  flex: 0 0 auto;
+}
+
+.ga-myaccount__logout form {
+  margin: 0;
+}
+
+.ga-myaccount__logout-button {
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Inner page header (DESIGN 7.1: Section 9.1 without the band). */
+.ga-myaccount__header {
+  margin-bottom: var(--space-5);
+}
+
+.ga-myaccount__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-medium);
+  color: var(--color-heading);
+}
+
+.ga-myaccount__subtitle {
+  max-width: calc(var(--container-max) / 2);
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .ga-myaccount {
+    padding-block: var(--space-7);
+  }
+}
+
+@media (min-width: 992px) {
+  .ga-myaccount__layout {
+    grid-template-columns: 1fr 3fr;
+  }
+
+  .ga-myaccount__nav {
+    position: sticky;
+    top: calc(var(--size-touch-lg) * 2);
+    padding: var(--space-5);
+  }
+
+  .ga-myaccount__avatar {
+    width: var(--size-avatar);
+    height: var(--size-avatar);
+    font-size: var(--fs-lg);
+  }
+
+  .ga-myaccount__links {
+    flex-direction: column;
+    padding-bottom: 0;
+    overflow: visible;
+  }
+
+  .ga-myaccount__link,
+  .ga-myaccount__logout-button {
+    width: 100%;
+  }
+
+  /* Logout is separated from the five links by a quiet line (DESIGN 7.1). */
+  .ga-myaccount__logout {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+/* My Profile (DESIGN 7.2): three overview cards, the profile card, its read-only rows, and the
+   in-place edit form. The form controls reuse the shared account form classes in Section 10. */
+.ga-myaccount__stats {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.ga-myaccount__stat {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.ga-myaccount__stat-value {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.ga-myaccount__stat-label {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.ga-myaccount__card {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.ga-myaccount__card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-4);
+}
+
+.ga-myaccount__banner {
+  margin-bottom: var(--space-5);
+}
+
+.ga-myaccount__banner .ga-alert {
+  margin-bottom: var(--space-2);
+}
+
+.ga-myaccount__banner-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  font-weight: var(--fw-semibold);
+}
+
+.ga-myaccount__details {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.ga-myaccount__detail {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ga-myaccount__detail:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.ga-myaccount__detail dt {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+}
+
+.ga-myaccount__detail dd {
+  margin: 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.ga-myaccount__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* The Change password card sits under the profile card (DESIGN 7.2). */
+.ga-myaccount__card + .ga-myaccount__card {
+  margin-top: var(--space-5);
+}
+
+.ga-myaccount__card-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+}
+
+.ga-myaccount__note {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.ga-myaccount__password-form {
+  max-width: calc(var(--container-max) / 2);
+}
+
+@media (min-width: 768px) {
+  .ga-myaccount__stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ga-myaccount__detail {
+    grid-template-columns: 1fr 2fr;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+}
+
+/* My Donations (DESIGN 7.3): the status and year filter row, the paged history, and the receipt card.
+   The filter form is a normal GET form, and below 768px every history row reflows into a card instead
+   of scrolling sideways (cause and amount first, then date and status, then the receipt link). */
+.ga-donations__filters {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.ga-donations__field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.ga-donations__label {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+}
+
+.ga-donations__select {
+  min-height: var(--size-touch);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+}
+
+.ga-donations__filter-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ga-donations__clear {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  font-weight: var(--fw-medium);
+}
+
+.ga-donations__list {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.ga-donations__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.ga-donations__table thead th {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ga-donations__table tbody td {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.ga-donations__table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.ga-donations__date {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.ga-donations__cause-name {
+  display: block;
+  color: var(--color-heading);
+  font-weight: var(--fw-medium);
+}
+
+.ga-donations__ngo {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}
+
+.ga-donations__amount {
+  font-weight: var(--fw-semibold);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ga-donations__method {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.ga-donations__view-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  font-weight: var(--fw-semibold);
+}
+
+.ga-donations__view-long {
+  display: none;
+}
+
+.ga-donations__note {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .ga-donations__filters {
+    grid-template-columns: repeat(2, minmax(0, 14rem)) auto;
+    justify-content: start;
+    align-items: end;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ga-donations__list {
+    overflow: visible;
+    border: 0;
+    background-color: transparent;
+  }
+
+  .ga-donations__table,
+  .ga-donations__table tbody,
+  .ga-donations__table td {
+    display: block;
+  }
+
+  /* The column headings stay in the accessibility tree; the card layout replaces them visually. */
+  .ga-donations__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Two classes, so this wins over the table's cell/row reset above and the row really becomes a grid. */
+  .ga-donations__table .ga-donations__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "cause amount"
+      "date status"
+      "view view";
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  .ga-donations__row + .ga-donations__row {
+    margin-top: var(--space-3);
+  }
+
+  .ga-donations__table tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .ga-donations__cause {
+    grid-area: cause;
+  }
+
+  .ga-donations__amount {
+    grid-area: amount;
+    align-self: start;
+  }
+
+  .ga-donations__date {
+    grid-area: date;
+  }
+
+  .ga-donations__status {
+    grid-area: status;
+    justify-self: end;
+  }
+
+  .ga-donations__view {
+    grid-area: view;
+  }
+
+  .ga-donations__method {
+    display: none;
+  }
+
+  .ga-donations__view-short {
+    display: none;
+  }
+
+  .ga-donations__view-long {
+    display: inline;
+  }
+
+  .ga-donations__filter-actions .ga-btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* Donation receipt (DESIGN 7.3): one centered card with the receipt rows and the actions. */
+.ga-donations__receipt {
+  max-width: calc(var(--container-max) / 2);
+  margin-inline: auto;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.ga-donations__receipt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ga-donations__receipt-amount {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.ga-donations__receipt-rows {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4) 0 0;
+}
+
+.ga-donations__receipt-row {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ga-donations__receipt-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.ga-donations__receipt-row dt {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+}
+
+.ga-donations__receipt-row dd {
+  margin: 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.ga-donations__receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.ga-donations__receipt .ga-donations__note {
+  text-align: center;
+}
+
+/* My Programs (DESIGN 7.4): the helper line, the paged table, and the reflow into one card per
+   programme below 768px (thumbnail and title with the NGO, dates and place, the chip, the interest
+   date, and the actions). */
+.ga-programs__helper {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.ga-programs__list {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.ga-programs__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.ga-programs__table thead th {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ga-programs__table tbody td {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.ga-programs__table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.ga-programs__programme-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ga-programs__media {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--size-icon-tile);
+  height: var(--size-icon-tile);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.ga-programs__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ga-programs__text {
+  min-width: 0;
+}
+
+.ga-programs__name {
+  display: block;
+  color: var(--color-heading);
+  font-weight: var(--fw-medium);
+}
+
+.ga-programs__ngo {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}
+
+.ga-programs__when {
+  white-space: nowrap;
+}
+
+.ga-programs__location {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}
+
+.ga-programs__sent {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.ga-programs__actions-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 767.98px) {
+  .ga-programs__list {
+    overflow: visible;
+    border: 0;
+    background-color: transparent;
+  }
+
+  .ga-programs__table,
+  .ga-programs__table tbody,
+  .ga-programs__table td {
+    display: block;
+  }
+
+  /* The column headings stay in the accessibility tree; the card layout replaces them visually. */
+  .ga-programs__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Two classes, so this wins over the cell/row reset above and the row really becomes a grid. */
+  .ga-programs__table .ga-programs__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "programme programme"
+      "when status"
+      "sent sent"
+      "actions actions";
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  .ga-programs__row + .ga-programs__row {
+    margin-top: var(--space-3);
+  }
+
+  .ga-programs__table tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .ga-programs__programme {
+    grid-area: programme;
+  }
+
+  .ga-programs__when {
+    grid-area: when;
+    white-space: normal;
+  }
+
+  .ga-programs__status {
+    grid-area: status;
+    justify-self: end;
+  }
+
+  .ga-programs__sent {
+    grid-area: sent;
+    white-space: normal;
+  }
+
+  .ga-programs__actions {
+    grid-area: actions;
+  }
+
+  .ga-programs__actions-inner .ga-btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* Invite Friends (DESIGN 7.5): the form card, its notes and email preview, and the sent-invitations
+   table that reflows into one card per row below 768px. */
+.ga-invite__lead {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.ga-invite__sent {
+  margin-bottom: var(--space-4);
+}
+
+.ga-invite__form {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: calc(var(--container-max) / 2);
+}
+
+.ga-invite__form .ga-field {
+  width: 100%;
+}
+
+.ga-invite__textarea {
+  resize: vertical;
+}
+
+.ga-invite__counter {
+  justify-self: end;
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}
+
+.ga-invite__limit {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.ga-invite__preview {
+  width: 100%;
+}
+
+.ga-invite__preview-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.ga-invite__preview-body {
+  margin-top: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  font-size: var(--fs-small);
+}
+
+.ga-invite__preview-label {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+}
+
+.ga-invite__preview-subject {
+  margin: 0 0 var(--space-3);
+  font-weight: var(--fw-semibold);
+}
+
+.ga-invite__preview-text {
+  margin: 0 0 var(--space-3);
+  white-space: pre-line;
+}
+
+.ga-invite__preview-action {
+  margin: 0 0 var(--space-3);
+}
+
+.ga-invite__preview-url {
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.ga-invite__preview-note {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}
+
+.ga-invite__list {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.ga-invite__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.ga-invite__table thead th {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ga-invite__table tbody td {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.ga-invite__table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.ga-invite__email {
+  overflow-wrap: anywhere;
+}
+
+.ga-invite__date {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 767.98px) {
+  .ga-invite__list {
+    overflow: visible;
+    border: 0;
+    background-color: transparent;
+  }
+
+  .ga-invite__table,
+  .ga-invite__table tbody,
+  .ga-invite__table td {
+    display: block;
+  }
+
+  /* The column headings stay in the accessibility tree; the card layout replaces them visually. */
+  .ga-invite__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Two classes, so this wins over the cell/row reset above and the row really becomes a grid. */
+  .ga-invite__table .ga-invite__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "email email"
+      "date status";
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  .ga-invite__row + .ga-invite__row {
+    margin-top: var(--space-3);
+  }
+
+  .ga-invite__table tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .ga-invite__email {
+    grid-area: email;
+  }
+
+  .ga-invite__date {
+    grid-area: date;
+    white-space: normal;
+  }
+
+  .ga-invite__status {
+    grid-area: status;
+    justify-self: end;
+  }
+}
+
+/* My Queries (DESIGN 7.6): the paged list with its reply-expected line, and the conversation view with
+   the user's message and the team's reply. The desktop table reflows into one card per query below
+   768px. */
+.ga-queries__list {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.ga-queries__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.ga-queries__table thead th {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ga-queries__table tbody td {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.ga-queries__table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.ga-queries__subject-text {
+  display: block;
+  color: var(--color-heading);
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere;
+}
+
+.ga-queries__reply-line {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}
+
+.ga-queries__date {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.ga-queries__thread {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ga-queries__thread-status {
+  justify-self: start;
+}
+
+.ga-queries__card {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+/* The team's reply is the second card on the soft primary surface, so the two voices are distinguishable
+   without relying on colour alone (its label reads "Give-AID team"). */
+.ga-queries__card--reply {
+  background-color: var(--color-primary-soft);
+}
+
+.ga-queries__card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.ga-queries__card-label {
+  margin: 0;
+  font-weight: var(--fw-semibold);
+  color: var(--color-heading);
+}
+
+.ga-queries__card-date {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}
+
+.ga-queries__card-text {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.ga-queries__waiting {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.ga-queries__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 767.98px) {
+  .ga-queries__list {
+    overflow: visible;
+    border: 0;
+    background-color: transparent;
+  }
+
+  .ga-queries__table,
+  .ga-queries__table tbody,
+  .ga-queries__table td {
+    display: block;
+  }
+
+  /* The column headings stay in the accessibility tree; the card layout replaces them visually. */
+  .ga-queries__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Two classes, so this wins over the cell/row reset above and the row really becomes a grid. */
+  .ga-queries__table .ga-queries__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "subject subject"
+      "date status"
+      "view view";
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  .ga-queries__row + .ga-queries__row {
+    margin-top: var(--space-3);
+  }
+
+  .ga-queries__table tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .ga-queries__subject {
+    grid-area: subject;
+  }
+
+  .ga-queries__date {
+    grid-area: date;
+    white-space: normal;
+  }
+
+  .ga-queries__status {
+    grid-area: status;
+    justify-self: end;
+  }
+
+  .ga-queries__view {
+    grid-area: view;
+  }
+
+  .ga-queries__view .ga-btn {
+    width: 100%;
+  }
+
+  .ga-queries__actions .ga-btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ============================================================================
+   Home scroll reveal (owner request, 24 Oct 2026)
+   ----------------------------------------------------------------------------
+   A small IntersectionObserver in wwwroot/js/reveal.js adds is-visible once a
+   marked element enters the viewport. Only opacity and transform animate, so no
+   layout shifts occur, and the motion is disabled entirely under reduced motion.
+   The hidden state requires the ga-js class, so the page stays fully visible
+   without JavaScript.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ga-reveal-y: var(--space-6);
+    --ga-reveal-x: var(--space-7);
+    /* The project's motion tokens pair a duration with its easing ("600ms ease"), which cannot be
+       split across the transition and animation longhands, so the reveal keeps its own pair: the
+       same 600ms as --transition-slide with a softer deceleration. */
+    --ga-reveal-duration: 600ms;
+    --ga-reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* A single marked element: fade plus its direction. */
+  .ga-js [data-ga-reveal] {
+    opacity: 0;
+    will-change: opacity, transform;
+    transition:
+      opacity var(--ga-reveal-duration) var(--ga-reveal-ease),
+      transform var(--ga-reveal-duration) var(--ga-reveal-ease);
+  }
+
+  .ga-js [data-ga-reveal="up"] {
+    transform: translate3d(0, var(--ga-reveal-y), 0);
+  }
+
+  .ga-js [data-ga-reveal="left"] {
+    transform: translate3d(calc(var(--ga-reveal-x) * -1), 0, 0);
+  }
+
+  .ga-js [data-ga-reveal="right"] {
+    transform: translate3d(var(--ga-reveal-x), 0, 0);
+  }
+
+  .ga-js [data-ga-reveal="fade"] {
+    transform: none;
+  }
+
+  .ga-js [data-ga-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+
+  /* The Hero copy lands first and its mosaic follows a beat later on page load. */
+  .ga-js .ga-hero__mosaic[data-ga-reveal] {
+    transition-delay: 120ms;
+  }
+
+  /* A group (card grid, pillar row): its children stagger upward into view. The animation is
+     separate from each card's own hover transition, so the hover lift keeps its normal timing. */
+  .ga-js [data-ga-reveal-group]:not(.is-visible) > * {
+    opacity: 0;
+    will-change: opacity, transform;
+  }
+
+  .ga-js [data-ga-reveal-group].is-visible > * {
+    animation: ga-reveal-up var(--ga-reveal-duration) var(--ga-reveal-ease) backwards;
+  }
+
+  .ga-js [data-ga-reveal-group].is-visible > *:nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .ga-js [data-ga-reveal-group].is-visible > *:nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .ga-js [data-ga-reveal-group].is-visible > *:nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  .ga-js [data-ga-reveal-group].is-visible > *:nth-child(5) {
+    animation-delay: 240ms;
+  }
+
+  .ga-js [data-ga-reveal-group].is-visible > *:nth-child(6) {
+    animation-delay: 300ms;
+  }
+
+  .ga-js [data-ga-reveal-group].is-visible > *:nth-child(7) {
+    animation-delay: 360ms;
+  }
+
+  .ga-js [data-ga-reveal-group].is-visible > *:nth-child(8) {
+    animation-delay: 420ms;
+  }
+
+  @keyframes ga-reveal-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, var(--ga-reveal-y), 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+/* Phones: shorter travel, and the two-sided entrances become vertical so a sideways transform can
+   never widen the page or add a horizontal scrollbar. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
+  :root {
+    --ga-reveal-y: var(--space-5);
+    --ga-reveal-x: var(--space-6);
+  }
+
+  .ga-js [data-ga-reveal="left"],
+  .ga-js [data-ga-reveal="right"] {
+    transform: translate3d(0, var(--ga-reveal-y), 0);
+  }
+}
+
+/* Fallback (no observer or a stalled script): show everything immediately. */
+.ga-reveal-fallback [data-ga-reveal],
+.ga-reveal-fallback [data-ga-reveal-group] > * {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}

@@ -1,0 +1,43 @@
+@using E_project.Services
+@inject ISiteContactService SiteContactService
+@{
+    var pageTitle = ViewData["Title"] as string;
+
+
+    if (ViewData["SiteContact"] is null)
+    {
+        ViewData["SiteContact"] = await SiteContactService.GetAsync();
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(string.IsNullOrWhiteSpace(pageTitle) ? "Give-AID" : $"{pageTitle} | Give-AID")</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/E-project.styles.css" asp-append-version="true" />
+
+    @* Adds the reveal class before the first paint; the file is tiny and the CSP allows only self scripts. *@
+    <script src="~/js/reveal.js" asp-append-version="true"></script>
+</head>
+<body>
+    @* Layout order is fixed by DESIGN 2.1: skip link, _Navbar, <main id="main">, _Footer. *@
+    <a class="ga-skip-link" href="#main">Skip to main content</a>
+
+    <partial name="_Navbar" />
+
+    <main id="main">
+        @RenderBody()
+    </main>
+
+    <partial name="_Footer" />
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
